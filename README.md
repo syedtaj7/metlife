@@ -1,83 +1,139 @@
-# MetLife Medical Data Extraction System
+<a id="readme-top"></a>
 
-A comprehensive medical data extraction system built with Next.js, Firebase, and Python for processing medical reports and extracting cardiovascular risk assessment data.
+<div align="center">
 
-## 🚀 Features
+<a href="https://github.com/syedtaj7/metlife"><img src="docs/readme/hero.svg" width="100%" alt="MetLife Health Risk Portal: Upload a medical report, get a cardiovascular risk score"></a>
 
-### Authentication
-- 🔐 Firebase Authentication (Email/Password + Google OAuth)
-- 🛡️ Protected routes with automatic redirects
-- 👤 User session management
+<img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js">&nbsp;<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">&nbsp;<img src="https://img.shields.io/badge/Firebase-DD2C00?style=for-the-badge&logo=firebase&logoColor=white" alt="Firebase">&nbsp;<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
 
-### PDF Data Extraction
-- 📄 PDF upload and text extraction using pdfplumber
-- 🎯 Medical data pattern recognition
-- 📊 RiskModel-focused data parsing
-- 🔄 Automatic endpoint integration for data submission
+Sign in, upload a medical report, and the portal pulls out the numbers that matter and scores your **heart-attack and health risk** with a trained model.
 
-### User Interface
-- 📱 Responsive design with Tailwind CSS
-- 🌙 Dark theme with purple/slate color scheme
-- ⚡ Real-time feedback and loading states
-- 📋 Clean, minimal interface
+[**Features**](#-features) · [**How it works**](#-how-it-works) · [**Quick start**](#-quick-start)
 
-## 🏗️ Tech Stack
+</div>
 
-**Frontend:**
-- Next.js 15.5.4 with App Router
-- React 19.1.0
-- TypeScript
-- Tailwind CSS
-- Firebase SDK
-- react-firebase-hooks
+<img src="docs/readme/divider.svg" width="100%" alt="">
 
-**Backend:**
-- Python Flask server
-- pdfplumber for PDF processing
-- Flask-CORS for API communication
+## ✨ Features
 
-## 📋 RiskModel Data Structure
+<table>
+<tr>
+<td width="50%" valign="top">
 
-The system extracts the following cardiovascular risk factors:
+### 🔐 Sign in
+Firebase email/password and Google sign-in with protected routes.
 
-```typescript
-interface RiskModelData {
-  user_id: string | null;           // Firebase user ID
-  sex: number | null;               // 0 = Female, 1 = Male
-  total_cholesterol: number | null; // mg/dL
-  ldl: number | null;               // mg/dL (Low-density lipoprotein)
-  hdl: number | null;               // mg/dL (High-density lipoprotein)
-  systolic_bp: number | null;       // mmHg (Systolic blood pressure)
-  diastolic_bp: number | null;      // mmHg (Diastolic blood pressure)
-  smoking: number | null;           // 0 = No, 1 = Yes
-  diabetes: number | null;          // 0 = No, 1 = Yes
-  heart_attack: number | null;      // 0 = No, 1 = Yes (Previous MI)
-  extracted_at: string;             // ISO timestamp
-  source: string;                   // "pdf_extraction"
-}
+</td>
+<td width="50%" valign="top">
+
+### 📄 PDF data extraction
+Reads cholesterol, blood pressure, smoking and diabetes values from reports (see **[pdfdecrypter](https://github.com/syedtaj7/pdfdecrypter)**).
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🧠 Risk models
+A Python service with trained heart-attack and health-risk models (`.joblib`).
+
+</td>
+<td width="50%" valign="top">
+
+### 📊 Dashboard
+Your results on a dashboard, plus a gamified health section.
+
+</td>
+</tr>
+</table>
+
+<img src="docs/readme/divider.svg" width="100%" alt="">
+
+## 🧭 How it works
+
+```mermaid
+flowchart LR
+  U[User]:::a --> L[Firebase login]:::b --> UP[Upload report]:::a
+  UP --> API[Next.js API route]:::b
+  API --> X[PDF extractor]:::a
+  X --> ML[metlife-ai · Flask + joblib models]:::b
+  ML --> D[Risk on dashboard]:::a
+  classDef a fill:#0ea5e922,stroke:#0ea5e9
+  classDef b fill:#a855f722,stroke:#a855f7
 ```
 
-## 🛠️ Local Development Setup
+<img src="docs/readme/divider.svg" width="100%" alt="">
 
-### Prerequisites
-- Node.js 18+ 
-- Python 3.8+
-- Firebase project setup
+## 🚀 Quick start
 
-### 1. Clone Repository
 ```bash
-git clone https://github.com/syedtaj7/metlife.git
+git clone https://github.com/syedtaj7/metlife
 cd metlife
-```
-
-### 2. Install Frontend Dependencies
-```bash
 npm install
-```
+npm run dev                          # web app on :3000
 
-### 3. Setup Python Backend
-```bash
-cd python-backend
+# ML service (new terminal)
+cd metlife-ai
 pip install -r requirements.txt
+python app.py
 ```
 
+<details>
+<summary><b>🔐 Environment variables</b></summary>
+
+<br>
+
+| Variable | What it's for |
+|---|---|
+| `PYTHON_BACKEND_URL` | URL of the PDF extraction service |
+| `ML_MODEL_ENDPOINT` | URL of the risk model service |
+| `API_TOKEN` | token sent to the model endpoint |
+
+</details>
+
+<details>
+<summary><b>📁 Project structure</b></summary>
+
+<br>
+
+```text
+metlife-ai/                     # Flask service with the trained models
+public/
+python-backend/
+src/                            # Next.js app (login, dashboard, data extraction, API routes)
+ENDPOINT_INTEGRATION_README.md  # endpoint contract
+ML_INTEGRATION_GUIDE.md         # how the web app talks to the model
+next.config.ts
+package.json
+README.md
+start_servers.bat
+tsconfig.json
+```
+
+</details>
+
+<details>
+<summary><b>🧱 Tech stack</b></summary>
+
+<br>
+
+<p align="center">
+<img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js">
+<img src="https://img.shields.io/badge/React-149ECA?style=for-the-badge&logo=react&logoColor=white" alt="React">
+<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+<img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
+<img src="https://img.shields.io/badge/Firebase-DD2C00?style=for-the-badge&logo=firebase&logoColor=white" alt="Firebase">
+<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+<img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask">
+<img src="https://img.shields.io/badge/scikit----learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit--learn">
+<img src="https://img.shields.io/badge/GSAP-88CE02?style=for-the-badge&logo=greensock&logoColor=white" alt="GSAP">
+</p>
+
+</details>
+
+
+<img src="docs/readme/divider.svg" width="100%" alt="">
+
+<div align="center">
+<sub>Made by <a href="https://github.com/syedtaj7">@syedtaj7</a> · <a href="#readme-top">Back to top ↑</a></sub>
+</div>

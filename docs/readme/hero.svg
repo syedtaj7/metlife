@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="MetLife Health Risk Portal: Upload a medical report, get a cardiovascular risk score">
+  <title>MetLife Health Risk Portal: Upload a medical report, get a cardiovascular risk score</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f19"/><stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="ttl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0ea5e9"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#a855f7"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-0.6 0;0.6 0;-0.6 0" dur="8s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0ea5e9" stop-opacity="0"/><stop offset="1" stop-color="#0ea5e9" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>
+    <clipPath id="type"><rect x="0" y="0" width="0" height="360"><animate attributeName="width" from="0" to="1200" dur="1.6s" begin=".5s" fill="freeze" calcMode="spline" keySplines=".4 0 .2 1" keyTimes="0;1"/></rect></clipPath>
+  </defs>
+  <style>
+    text { font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+    .fade { opacity: 0; animation: up .9s cubic-bezier(.2,.7,.2,1) forwards; }
+    .chip { opacity: 0; animation: up .6s ease-out forwards; }
+    .cell { opacity: 0; animation: blink 4.5s ease-in-out infinite; }
+    .glow { animation: glow 2.6s ease-in-out infinite; }
+    .tw { animation: tw 2.8s ease-in-out infinite; }
+    @keyframes up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes blink { 0%, 100% { opacity: 0; } 50% { opacity: .16; } }
+    @keyframes glow { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+    @keyframes tw { 0%, 100% { opacity: .15; } 50% { opacity: .95; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .fade, .chip { opacity: 1; } }
+  </style>
+  <rect width="1200" height="360" rx="22" fill="url(#bg)"/>
+  <g filter="url(#blur)" opacity=".55">
+    <circle cx="260" cy="90" r="150" fill="#0ea5e9"><animateTransform attributeName="transform" type="translate" values="0 0;120 60;0 0" dur="14s" repeatCount="indefinite"/></circle>
+    <circle cx="950" cy="280" r="170" fill="#a855f7"><animateTransform attributeName="transform" type="translate" values="0 0;-140 -50;0 0" dur="16s" repeatCount="indefinite"/></circle>
+  </g>
+  <g><circle cx="1040" cy="180" r="20" fill="none" stroke="#0ea5e9" stroke-width="2"><animate attributeName="r" from="20" to="170" dur="4s" begin="0s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" from=".55" to="0" dur="4s" begin="0s" repeatCount="indefinite"/></circle><circle cx="1040" cy="180" r="20" fill="none" stroke="#0ea5e9" stroke-width="2"><animate attributeName="r" from="20" to="170" dur="4s" begin="1.33s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" from=".55" to="0" dur="4s" begin="1.33s" repeatCount="indefinite"/></circle><circle cx="1040" cy="180" r="20" fill="none" stroke="#0ea5e9" stroke-width="2"><animate attributeName="r" from="20" to="170" dur="4s" begin="2.66s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" from=".55" to="0" dur="4s" begin="2.66s" repeatCount="indefinite"/></circle><circle cx="160" cy="180" r="20" fill="none" stroke="#a855f7" stroke-width="2"><animate attributeName="r" from="20" to="170" dur="4s" begin="0s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" from=".55" to="0" dur="4s" begin="0s" repeatCount="indefinite"/></circle><circle cx="160" cy="180" r="20" fill="none" stroke="#a855f7" stroke-width="2"><animate attributeName="r" from="20" to="170" dur="4s" begin="1.33s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" from=".55" to="0" dur="4s" begin="1.33s" repeatCount="indefinite"/></circle><circle cx="160" cy="180" r="20" fill="none" stroke="#a855f7" stroke-width="2"><animate attributeName="r" from="20" to="170" dur="4s" begin="2.66s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" from=".55" to="0" dur="4s" begin="2.66s" repeatCount="indefinite"/></circle><path d="M0 326 L300 326 L320 326 L333 308 L348 342 L362 314 L376 326 L620 326 L640 326 L653 306 L668 344 L682 314 L696 326 L940 326 L960 326 L973 308 L988 342 L1002 316 L1016 326 L1200 326" fill="none" stroke="#0ea5e9" stroke-width="2.4" stroke-opacity=".7" stroke-linejoin="round" stroke-dasharray="1400" stroke-dashoffset="1400"><animate attributeName="stroke-dashoffset" from="1400" to="0" dur="3.5s" repeatCount="indefinite"/></path></g>
+  <text class="fade" x="600" y="92" text-anchor="middle" font-size="15" letter-spacing="5" fill="#0ea5e9" font-weight="600">HACKATHON · HEALTH AI</text>
+  <text class="fade" style="animation-delay:.15s" x="600" y="161" text-anchor="middle" font-size="66" font-weight="800" fill="url(#ttl)" letter-spacing="-1">MetLife Health Risk Portal</text>
+  <g clip-path="url(#type)"><text x="600" y="228" text-anchor="middle" font-size="25" fill="#c9d1d9">Upload a medical report, get a cardiovascular risk score</text></g>
+  <g class="chip" style="animation-delay:1.60s"><rect x="313" y="252" width="94" height="34" rx="17" fill="#ffffff" fill-opacity=".06" stroke="#0ea5e9" stroke-opacity=".7"/><text x="360" y="274" text-anchor="middle" font-size="15" fill="#e6edf3">Next.js</text></g><g class="chip" style="animation-delay:1.75s"><rect x="419" y="252" width="145" height="34" rx="17" fill="#ffffff" fill-opacity=".06" stroke="#a855f7" stroke-opacity=".7"/><text x="492" y="274" text-anchor="middle" font-size="15" fill="#e6edf3">Firebase Auth</text></g><g class="chip" style="animation-delay:1.90s"><rect x="576" y="252" width="154" height="34" rx="17" fill="#ffffff" fill-opacity=".06" stroke="#0ea5e9" stroke-opacity=".7"/><text x="653" y="274" text-anchor="middle" font-size="15" fill="#e6edf3">PDF extraction</text></g><g class="chip" style="animation-delay:2.05s"><rect x="742" y="252" width="145" height="34" rx="17" fill="#ffffff" fill-opacity=".06" stroke="#a855f7" stroke-opacity=".7"/><text x="814" y="274" text-anchor="middle" font-size="15" fill="#e6edf3">ML risk model</text></g>
+  <rect x="0" y="352" width="1200" height="8" fill="url(#bar)" opacity=".85"/>
+</svg>
